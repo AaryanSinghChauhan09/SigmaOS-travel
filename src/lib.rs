@@ -58,7 +58,13 @@ pub fn parse_tzif(data: &[u8]) -> Option<TzInfo> {
         };
         transitions.push(t);
     }
-    let toff = off + tc * tsz + tc; // +1B type index per transition
+    // per-transition ttinfo indices (1 byte each)
+    let idx_off = off + tc * tsz;
+    let mut transition_idx = Vec::with_capacity(tc);
+    for i in 0..tc {
+        transition_idx.push(data.get(idx_off + i).copied().unwrap_or(0) as usize);
+    }
+    let toff = idx_off + tc;
     let mut offsets = Vec::with_capacity(xc);
     for i in 0..xc {
         let o = toff + i * 6;
@@ -68,26 +74,19 @@ pub fn parse_tzif(data: &[u8]) -> Option<TzInfo> {
     Some(TzInfo {
         transitions,
         offsets,
-        transition_idx: vec![],
+        transition_idx,
         final_offset,
     })
 }
 
 /// UTC offset (seconds east) for unix time `ts` in this zone.
 pub fn offset_at(tz: &TzInfo, ts: i64) -> i32 {
-    // binary search last transition <= ts
     let idx = tz.transitions.partition_point(|&t| t <= ts);
     if idx == 0 {
-        tz.offsets.first().copied().unwrap_or(0)
-    } else {
-        // ttinfo index isn't stored per transition in our minimal parse;
-        // approximate: use offset of the transition ordinal — real TZif
-        // stores idx bytes after transitions which we skipped. Fallback:
-        // pick offset nearest in list by re-parsing is out of scope; use
-        // final_offset for post-last-transition times.
-        let _ = idx;
-        tz.final_offset
+        return tz.offsets.first().copied().unwrap_or(0);
     }
+    let ti = tz.transition_idx.get(idx - 1).copied().unwrap_or(0);
+    tz.offsets.get(ti).copied().unwrap_or(tz.final_offset)
 }
 
 /// Load a zone by IANA name from a zoneinfo root.
