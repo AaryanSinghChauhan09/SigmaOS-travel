@@ -8,3 +8,7 @@ description = "SigmaOS travel component"
 [lib]
 name = "travel"
 path = "src/lib.rs"
+
+[[bin]]
+name = "SigmaOS-travel"
+path = "src/main.rs"
