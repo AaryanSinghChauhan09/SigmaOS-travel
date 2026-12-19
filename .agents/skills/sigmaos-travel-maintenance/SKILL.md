@@ -1,6 +1,6 @@
 ---
 name: sigmaos-travel-maintenance
-description: Maintain SigmaOS-travel (system): Travel component for SigmaOS
+description: "Maintain SigmaOS-travel (system): Travel component for SigmaOS"
 ---
 
 # SigmaOS-travel Maintenance & Parity Skill
