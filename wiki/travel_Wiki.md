@@ -1,6 +1,6 @@
 # SigmaOS-travel Component Wiki
 
-Travel component for SigmaOS
+timezone/world-clock utilities for travel planning
 
 ## Component contract
 
