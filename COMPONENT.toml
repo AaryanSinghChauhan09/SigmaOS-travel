@@ -3,7 +3,7 @@ name = "SigmaOS-travel"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Travel component for SigmaOS"
+description = "timezone/world-clock utilities for travel planning"
 upstream = []
 
 [contract]
