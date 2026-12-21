@@ -7,7 +7,7 @@ description = "timezone/world-clock utilities for travel planning"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["SigmaOS-travel", "sigmaos-travel"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
