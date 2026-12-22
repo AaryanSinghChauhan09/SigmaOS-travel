@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Travel component for SigmaOS
+- **Description:** timezone/world-clock utilities for travel planning
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-travel` · Version `0.1.0` · Kind `common_lib` · Category `Developer Tools`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

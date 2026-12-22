@@ -1,6 +1,6 @@
 # SigmaOS-travel
 
-- **Description:** Travel component for SigmaOS
+- **Description:** timezone/world-clock utilities for travel planning
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~172 non-empty LOC
 - **Tests:** `tests/` present
