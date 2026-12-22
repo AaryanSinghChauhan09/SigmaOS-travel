@@ -4,7 +4,7 @@ timezone/world-clock utilities for travel planning
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `SigmaOS-travel`, `sigmaos-travel`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
